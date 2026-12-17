@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🥺🫂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe0e9, #f7c5d8, #fff0f5);
+    min-height: 100vh;
+    overflow: hidden;
+    color: #74344d;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 22px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    animation: fadeIn 0.8s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+}
+
+.card {
+    width: 100%;
+    max-width: 620px;
+    padding: 42px 30px;
+    background: rgba(255,255,255,0.76);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(120,40,70,0.13);
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 46px);
+    color: #b33161;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    margin-top: 28px;
+    border-radius: 30px;
+    background: #b83262;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #92254c;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: hug 1.5s infinite;
+}
+
+.sorry-text {
+    font-size: clamp(55px, 12vw, 95px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #c12e62;
+    animation: sorryPulse 1.8s infinite;
+}
+
+.sorry-subtitle {
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+.letter {
+    text-align: left;
+}
+
+.letter p {
+    margin-bottom: 17px;
+    font-size: 17px;
+}
+
+.signature {
+    text-align: center;
+    color: #b33161;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hug {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@keyframes sorryPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@media(max-width: 500px) {
+    .card { padding: 32px 21px; }
+    .letter p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <div class="card">
+        <div class="emoji">❤️</div>
+
+        <h1>Hey You...</h1>
+
+        <p>
+            I have something to say.<br>
+            Just a little message from my heart. 🫂
+        </p>
+
+        <button onclick="nextPage(2)">
+            Open My Heart ❤️
+        </button>
+    </div>
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <div class="card">
+
+        <div class="emoji">🥺🫂</div>
+
+        <div class="sorry-text">SORRY</div>
+
+        <div class="sorry-subtitle">
+            Please know that I truly mean it. ❤️
+        </div>
+
+        <p style="margin-top:25px;">
+            I wish I could give you a hug<br>
+            and make everything feel a little better. 🫂
+        </p>
+
+        <button onclick="nextPage(3)">
+            Read My Message 💌
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+    <div class="card letter">
+
+        <h1 style="text-align:center;">
+            From My Heart 🥺
+        </h1>
+
+        <p>
+            I know I made a mistake, and I genuinely regret it.
+            I am not expecting you to forget everything just because I said sorry.
+        </p>
+
+        <p>
+            I just want you to know that your feelings matter to me,
+            and I don't want my one mistake to make you question
+            how much you mean to me.
+        </p>
+
+        <p>
+            I may not be perfect, but I genuinely want to understand
+            where I went wrong and make things better. ❤️
+        </p>
+
+        <p>
+            Take your time. I'm here whenever you're ready to talk. 🫂
+        </p>
+
+        <button style="display:block; margin:25px auto 0;"
+                onclick="nextPage(4)">
+            One Last Thing 🥺
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+    <div class="card">
+
+        <div class="emoji">🥺🫂❤️</div>
+
+        <div class="sorry-text">SORRY</div>
+
+        <p style="margin-top:25px;">
+            I can't change what happened,<br>
+            but I can learn from it and do better.
+        </p>
+
+        <p style="margin-top:20px;">
+            You matter to me.<br>
+            And I'm truly sorry. 🥺
+        </p>
+
+        <div class="signature">
+            Sending you the biggest hug... 🫂
+        </div>
+
+        <button onclick="nextPage(1)">
+            Read Again ❤️
+        </button>
+
+    </div>
+</section>
+
+
+<script>
+
+function nextPage(pageNumber) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + pageNumber)
+        .classList.add("active");
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    const emojis = ["❤️", "🥺", "🫂", "💕"];
+
+    heart.innerHTML = emojis[
+        Math.floor(Math.random() * emojis.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
